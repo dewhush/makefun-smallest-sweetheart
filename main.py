@@ -1,6 +1,6 @@
-# Smallest Sweetheart: tiny companion, reads /input/*.in writes /output/*.out
+# Smallest Sweetheart: a tiny companion; reads /input/*.in, writes /output/*.out
 import json,os,re,sys
-M={"happy":"yay","sad":"sorry","tired":"rest","anxious":"breathe","angry":"vent","excited":"woohoo","lonely":"beside","bored":"game"}
+MOODS={"happy":"yay","sad":"sorry","tired":"rest","anxious":"breathe","angry":"vent","excited":"woohoo","lonely":"beside","bored":"game"}
 W=lambda s:re.findall(r"[^\W_]+",s)
 N=lambda s:[w for w in W(s) if w!="I" and w[:1].isupper()]
 def run(c):
@@ -14,7 +14,7 @@ def run(c):
    for x in N(l):
     if x not in rec:rec.append(x)
  seen=set(W(n))
- r=" ".join([n,M[c["mood"]]]+[x for x in rec if x not in seen])
+ r=" ".join([n,MOODS[c["mood"]]]+[x for x in rec if x not in seen])
  if cl and [w.lower() for w in W(cl[-1])]==[w.lower() for w in W(r)]:r+=" again"
  rem=[];cur=""
  for x in dict.fromkeys(N(m)):
