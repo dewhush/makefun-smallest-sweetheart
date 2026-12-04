@@ -1,3 +1,4 @@
+# Smallest Sweetheart: tiny companion, reads /input/*.in writes /output/*.out
 import json,os,re,sys
 M={"happy":"yay","sad":"sorry","tired":"rest","anxious":"breathe","angry":"vent","excited":"woohoo","lonely":"beside","bored":"game"}
 W=lambda s:re.findall(r"[^\W_]+",s)
